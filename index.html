@@ -1,0 +1,1193 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Store - Официальный магазин техники Apple</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        :root {
+            --primary-color: #0071e3;
+            --secondary-color: #86868b;
+            --dark-color: #1d1d1f;
+            --light-color: #f5f5f7;
+            --success-color: #34c759;
+            --danger-color: #ff3b30;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 8px;
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-actions a {
+            color: white;
+            margin-left: 20px;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .cart-count {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .mobile-menu {
+            display: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #000428, #004e92);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+
+
+background-color: transparent;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--dark-color);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .category-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--light-color);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            background-color: #f5f5f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 160px;
+            object-fit: contain;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+
+        /* Pages */
+        .page {
+            padding: 120px 0 60px;
+            min-height: 100vh;
+        }
+
+        .page-title {
+            font-size: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Catalog Page */
+        .filters {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .filter-group {
+            margin-bottom: 15px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        /* Cart Page */
+        .cart-items {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            padding: 20px;
+
+
+border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            background-color: #f5f5f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin-right: 20px;
+        }
+
+        .cart-item-image img {
+            max-width: 80%;
+            max-height: 80%;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-details h3 {
+            margin-bottom: 10px;
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+
+        .quantity button {
+            width: 30px;
+            height: 30px;
+            background-color: #f5f5f7;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .quantity input {
+            width: 40px;
+            height: 30px;
+            text-align: center;
+            border: 1px solid #ddd;
+            margin: 0 5px;
+            border-radius: 5px;
+        }
+
+        .remove-item {
+            color: var(--danger-color);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .cart-summary {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-total {
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        /* Product Page */
+        .product-detail {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .product-gallery {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .product-main-image {
+            background-color: #f5f5f7;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .product-main-image img {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .product-thumbnails {
+            display: flex;
+            gap: 10px;
+        }
+
+        .product-thumbnail {
+            width: 80px;
+            height: 80px;
+            background-color: #f5f5f7;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .product-thumbnail img {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .product-info-detail {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .product-info-detail h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .product-price-detail {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .product-description {
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .product-specs {
+            margin-bottom: 30px;
+        }
+
+        .spec-item {
+            margin-bottom: 10px;
+        }
+
+        .spec-title {
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .
+
+
+product-actions-detail {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Registration Page */
+        .registration-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+
+        .remember-me input {
+            margin-right: 8px;
+        }
+
+        .forgot-password {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #86868b;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #86868b;
+            font-size: 14px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .page-title {
+                font-size: 32px;
+            }
+            
+            .product-detail {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            
+            .cart-item {
+
+Максим, [17.10.2025 14:13]
+flex-direction: column;
+            }
+            
+            .cart-item-image {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .product-actions-detail {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fab fa-apple"></i>
+                <span>Apple Store</span>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#cart">Корзина</a></li>
+                    <li><a href="#register">Регистрация</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">3</span>
+                </a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page">
+        <div class="hero">
+            <div class="container">
+                <h1>Техника Apple</h1>
+                <p>Откройте для себя инновационные продукты Apple: iPhone, Mac, iPad, Apple Watch и многое другое. Эксклюзивные предложения и быстрая доставка.</p>
+                <a href="#catalog" class="btn">Перейти в каталог</a>
+                <a href="#register" class="btn btn-outline">Создать аккаунт</a>
+            </div>
+        </div>
+
+        <div class="categories">
+            <div class="container">
+                <h2 class="section-title">Категории товаров</h2>
+                <div class="categories-grid">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>iPhone</h3>
+                        <p>Смартфоны с передовыми технологиями</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h3>Mac</h3>
+                        <p>Мощные компьютеры для работы и творчества</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-tablet-alt"></i>
+                        </div>
+                        <h3>iPad</h3>
+                        <p>Универсальные планшеты для любых задач</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Apple Watch</h3>
+                        <p>Умные часы для здоровья и продуктивности</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="products">
+            <div class="container">
+                <h2 class="section-title">Популярные товары</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692846359314" alt="iPhone 15 Pro">
+                        </div>
+                        <div class="product-info">
+                            <h3>iPhone 15 Pro</h3>
+
+Максим, [17.10.2025 14:13]
+<div class="product-price">от 119 990 ₽</div>
+                            <div class="product-actions">
+                                <a href="#product-1" class="btn btn-small">Подробнее</a>
+                                <a href="#cart" class="btn btn-small">В корзину</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/macbook-air-space-gray-select-201810?wid=904&hei=840&fmt=jpeg&qlt=80&.v=1664472289661" alt="MacBook Air">
+                        </div>
+                        <div class="product-info">
+                            <h3>MacBook Air</h3>
+                            <div class="product-price">от 104 990 ₽</div>
+                            <div class="product-actions">
+                                <a href="#product-2" class="btn btn-small">Подробнее</a>
+                                <a href="#cart" class="btn btn-small">В корзину</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://i.ebayimg.com/images/g/bjEAAOSwO8Vftil4/s-l1600.jpg" alt="iPad Air">
+                        </div>
+                        <div class="product-info">
+                            <h3>iPad Air</h3>
+                            <div class="product-price">от 64 990 ₽</div>
+                            <div class="product-actions">
+                                <a href="#product-3" class="btn btn-small">Подробнее</a>
+                                <a href="#cart" class="btn btn-small">В корзину</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://cdn1.ozone.ru/s3/multimedia-1/6845190157.jpg" alt="Apple Watch Series 9">
+                        </div>
+                        <div class="product-info">
+                            <h3>Apple Watch Series 9</h3>
+                            <div class="product-price">от 39 990 ₽</div>
+                            <div class="product-actions">
+                                <a href="#product-4" class="btn btn-small">Подробнее</a>
+                                <a href="#cart" class="btn btn-small">В корзину</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Page -->
+    <section id="catalog" class="page" style="display: none;">
+        <div class="container">
+            <h1 class="page-title">Каталог товаров</h1>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="category">Категория</label>
+                    <select id="category">
+                        <option value="all">Все категории</option>
+                        <option value="iphone">iPhone</option>
+                        <option value="mac">Mac</option>
+                        <option value="ipad">iPad</option>
+                        <option value="watch">Apple Watch</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="price">Цена</label>
+                    <input type="range" id="price" min="0" max="200000" value="200000">
+                </div>
+                <div class="filter-group">
+                    <label for="sort">Сортировка</label>
+
+
+<select id="sort">
+                        <option value="popular">По популярности</option>
+                        <option value="price-low">По возрастанию цены</option>
+                        <option value="price-high">По убыванию цены</option>
+                        <option value="new">Сначала новые</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Page -->
+    <section id="cart" class="page" style="display: none;">
+        <div class="container">
+            <h1 class="page-title">Корзина</h1>
+            
+            <div class="cart-items">
+                <div class="cart-item">
+                    <div class="cart-item-image">
+                        <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692846359314" alt="iPhone 15 Pro">
+                    </div>
+                    <div class="cart-item-details">
+                        <h3>iPhone 15 Pro 128GB</h3>
+                        <div class="cart-item-price">119 990 ₽</div>
+                        <div class="cart-item-actions">
+                            <div class="quantity">
+                                <button>-</button>
+                                <input type="number" value="1" min="1">
+                                <button>+</button>
+                            </div>
+                            <button class="remove-item">Удалить</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cart-item">
+                    <div class="cart-item-image">
+                        <img src="https://cdn1.ozone.ru/s3/multimedia-1/6845190157.jpg" alt="Apple Watch Series 9">
+                    </div>
+                    <div class="cart-item-details">
+                        <h3>Apple Watch Series 9 41mm</h3>
+                        <div class="cart-item-price">39 990 ₽</div>
+                        <div class="cart-item-actions">
+                            <div class="quantity">
+                                <button>-</button>
+                                <input type="number" value="1" min="1">
+                                <button>+</button>
+                            </div>
+                            <button class="remove-item">Удалить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Товары (2)</span>
+                    <span>159 980 ₽</span>
+                </div>
+                <div class="summary-row">
+                    <span>Доставка</span>
+                    <span>Бесплатно</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Итого</span>
+                    <span>159 980 ₽</span>
+                </div>
+                <a href="#" class="btn" style="width: 100%; text-align: center; margin-top: 20px;">Оформить заказ</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Page -->
+    <section id="product-1" class="page" style="display: none;">
+        <div class="container">
+            <div class="product-detail">
+                <div class="product-gallery">
+                    <div class="product-main-image">
+                        <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692846359314" alt="iPhone 15 Pro">
+                    </div>
+                    <div class="product-thumbnails">
+
+<div class="product-thumbnail">
+                            <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch-blue?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692846358748" alt="iPhone 15 Pro Blue">
+                        </div>
+                        <div class="product-thumbnail">
+                            <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch-naturaltitanium?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692846359309" alt="iPhone 15 Pro Natural Titanium">
+                        </div>
+                        <div class="product-thumbnail">
+                            <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch-blacktitanium?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692846359311" alt="iPhone 15 Pro Black Titanium">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-info-detail">
+                    <h1>iPhone 15 Pro</h1>
+                    <div class="product-price-detail">от 119 990 ₽</div>
+                    
+                    <div class="product-description">
+                        <p>iPhone 15 Pro — первый iPhone из титана aerospace grade. Такой же прочный материал используют космические аппараты для полетов на Марс.</p>
+                        <p>Титановый корпус — самый легкий среди моделей Pro. Кнопка действия, которую можно запрограммировать для быстрого доступа к любимой функции. И самый мощный чип в iPhone.</p>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-title">Экран:</span>
+                            <span>6.1" Super Retina XDR</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-title">Чип:</span>
+                            <span>A17 Pro</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-title">Камера:</span>
+                            <span>Профессиональная система 48 МП</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-title">Память:</span>
+                            <span>128 ГБ, 256 ГБ, 512 ГБ, 1 ТБ</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions-detail">
+                        <a href="#cart" class="btn">Добавить в корзину</a>
+                        <a href="#" class="btn btn-outline" style="color: var(--dark-color); border-color: var(--dark-color);">Купить сейчас</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Page -->
+    <section id="register" class="page" style="display: none;">
+        <div class="container">
+            <h1 class="page-title">Регистрация</h1>
+            
+            <div class="registration-form">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="name">Имя</label>
+                        <input type="text" id="name" placeholder="Введите ваше имя" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Введите ваш email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <input type="password" id="password" placeholder="Введите пароль" required>
+                    </div>
+
+
+<div class="form-group">
+                        <label for="confirm-password">Подтвердите пароль</label>
+                        <input type="password" id="confirm-password" placeholder="Повторите пароль" required>
+                    </div>
+                    
+                    <div class="form-options">
+                        <div class="remember-me">
+                            <input type="checkbox" id="agree">
+                            <label for="agree">Согласен с условиями</label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;">Зарегистрироваться</button>
+                </form>
+                
+                <p style="text-align: center; margin-top: 20px;">
+                    Уже есть аккаунт? <a href="#" style="color: var(--primary-color);">Войти</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Магазин</h3>
+                    <ul>
+                        <li><a href="#">Mac</a></li>
+                        <li><a href="#">iPad</a></li>
+                        <li><a href="#">iPhone</a></li>
+                        <li><a href="#">Watch</a></li>
+                        <li><a href="#">AirPods</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Сервисы</h3>
+                    <ul>
+                        <li><a href="#">Apple Music</a></li>
+                        <li><a href="#">Apple TV+</a></li>
+                        <li><a href="#">Apple Arcade</a></li>
+                        <li><a href="#">iCloud</a></li>
+                        <li><a href="#">Apple One</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Поддержка</h3>
+                    <ul>
+                        <li><a href="#">Служба поддержки</a></li>
+                        <li><a href="#">Сообщить о проблеме</a></li>
+                        <li><a href="#">Ремонт и обслуживание</a></li>
+                        <li><a href="#">Состояние системы</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><a href="#">Найти магазин</a></li>
+                        <li><a href="#">Genius Bar</a></li>
+                        <li><a href="#">Today at Apple</a></li>
+                        <li><a href="#">Летний лагерь Apple</a></li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 Apple Store. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple navigation
+        document.querySelectorAll('nav a, .header-actions a, .btn').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    showPage(targetId);
+                }
+            });
+        });
+
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.display = 'none';
+            });
+
+
+// Show the selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.style.display = 'block';
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Cart functionality
+        const cartCount = document.querySelector('.cart-count');
+        const quantityInputs = document.querySelectorAll('.quantity input');
+        const removeButtons = document.querySelectorAll('.remove-item');
+        
+        quantityInputs.forEach(input => {
+            input.addEventListener('change', updateCartCount);
+        });
+        
+        removeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                this.closest('.cart-item').remove();
+                updateCartCount();
+            });
+        });
+        
+        function updateCartCount() {
+            let totalCount = 0;
+            document.querySelectorAll('.quantity input').forEach(input => {
+                totalCount += parseInt(input.value);
+            });
+            cartCount.textContent = totalCount;
+        }
+
+        // Form submission
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Регистрация прошла успешно!');
+            showPage('home');
+        });
+
+        // Show home page by default
+        showPage('home');
+    </script>
+</body>
+</html>
